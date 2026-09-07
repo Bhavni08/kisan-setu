@@ -445,7 +445,7 @@ function Produce({ id, size = 44, bg = "white", vector = false, className = "" }
   if (!vector && !error && id) {
     return (
       <img
-        src={`/produce/${folder}/${id}.jpg`}
+        src={`${import.meta.env.BASE_URL}produce/${folder}/${id}.jpg`}
         alt={id}
         onError={() => setError(true)}
         className={"object-contain " + className}
@@ -1890,7 +1890,7 @@ function BuyerHome({ c, t, lang, role, go, openStore, openProduct, cart, addToCa
           {/* Image layer anchored to right with full-height cover to remove any top gap */}
           <div className="absolute right-0 top-0 bottom-0 w-full sm:w-7/12 md:w-3/5 lg:w-3/5 pointer-events-none overflow-hidden">
             <img
-              src={isShopkeeper ? "/hero-mango.jpg" : "/hero-farmer.jpg"}
+              src={isShopkeeper ? `${import.meta.env.BASE_URL}hero-mango.jpg` : "/hero-farmer.jpg"}
               alt={isShopkeeper ? "Farmer holding crate of fresh orchard mangoes" : "Farmer holding basket of fresh tomatoes"}
               className="h-full w-full object-cover"
               style={{ objectPosition: "85% 30%" }}
@@ -2508,11 +2508,11 @@ function FarmerHeroCarousel({ c, t, lang, go, onRainAlert, wide }) {
             {/* Photo on right */}
             <div className="absolute right-0 top-0 bottom-0 w-3/5 pointer-events-none overflow-hidden">
               <img
-                src="/farmer-family.jpg"
-                alt="Farmer family in the field"
-                className="h-full w-full object-cover"
-                style={{ objectPosition: "52% 10%" }}
-              />
+  src={`${import.meta.env.BASE_URL}farmer-family.jpg`}
+  alt="Farmer family in the field"
+  className="h-full w-full object-cover"
+  style={{ objectPosition: "52% 10%" }}
+/>
               <div
                 className="absolute inset-0"
                 style={{
@@ -2557,7 +2557,7 @@ function FarmerHeroCarousel({ c, t, lang, go, onRainAlert, wide }) {
             {/* Full coverage photo: Natural sunlight, NO green overlay on the family */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden">
               <img
-                src="/farmer-family.jpg"
+                src={`${import.meta.env.BASE_URL}farmer-family.jpg`}
                 alt="Farmer family in the field"
                 className="h-full w-full object-cover"
                 style={{ objectPosition: "52% 8%" }}
@@ -2612,7 +2612,11 @@ function FarmerHeroCarousel({ c, t, lang, go, onRainAlert, wide }) {
         {/* Weather Background Image with glassmorphism gradient scrim */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <img
-            src={currentVisual.bg || "/weather-bg.jpg"}
+            src={
+  currentVisual.bg
+    ? `${import.meta.env.BASE_URL}${currentVisual.bg.replace(/^\/+/, "")}`
+    : `${import.meta.env.BASE_URL}weather-bg.jpg`
+}
             alt="Weather Forecast Background"
             className="h-full w-full object-cover transition-all duration-1000 scale-105"
             style={{ objectPosition: "center 38%" }}
