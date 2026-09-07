@@ -2736,7 +2736,21 @@ export default function KisanSetu() {
   const [fid, setFid] = useState("f1");
   const [cat, setCat] = useState("all");
   const [addr, setAddr] = useState("Ghaziabad 201009");
-  const [cart, setCart] = useState([]);
+  const [carts, setCarts] = useState({
+  buyer: [],
+  retailer: []
+});
+
+const cart = carts[role] || [];
+
+const setCart = updater => {
+  setCarts(prev => ({
+    ...prev,
+    [role]: typeof updater === "function"
+      ? updater(prev[role] || [])
+      : updater
+  }));
+};
   const [bOrders, setBOrders] = useState(BUYER_ORDERS);
   const [fOrders, setFOrders] = useState(FARM_ORDERS);
   const [listings, setListings] = useState(PRODUCTS.filter(p => p.fid === ME).map(p => ({ pid: p.id, rate: p.farmer, stock: p.stock, live: true })));
