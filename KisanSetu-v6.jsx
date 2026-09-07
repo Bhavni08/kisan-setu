@@ -869,13 +869,7 @@ function AccountPopover({ c, t, lang, setLang, dark, setDark, role, pick, addr, 
 
         {/* Quick Preferences */}
         <div className="mt-4 pt-3 border-t space-y-2 text-xs" style={{ borderColor: c.line }}>
-          <div className="flex items-center justify-between py-1">
-            <span style={{ color: c.muted }}>{lang === 0 ? "Language" : "भाषा"}</span>
-            <button onClick={() => setLang(lang === 0 ? 1 : 0)} className="px-2.5 py-1 rounded-md font-bold"
-              style={{ background: c.raise, border: `1px solid ${c.line}`, color: c.ink }}>
-              {lang === 0 ? "हिंदी" : "English"}
-            </button>
-          </div>
+          
           <div className="flex items-center justify-between py-1">
             <span style={{ color: c.muted }}>{lang === 0 ? "Theme" : "थीम"}</span>
             <button onClick={() => setDark(!dark)} className="px-2.5 py-1 rounded-md font-semibold flex items-center gap-1.5"
@@ -955,7 +949,19 @@ function AppBar({ c, t, lang, setLang, dark, setDark, title, back, addr, role, o
           </>
         )}
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
-          {right}
+  <button
+    onClick={() => setLang(lang === 0 ? 1 : 0)}
+    className="px-2.5 py-1.5 rounded-lg font-semibold text-sm"
+    style={{
+      background: c.surface,
+      border: `1px solid ${c.line}`,
+      color: c.ink
+    }}
+  >
+    {lang === 0 ? "हिंदी" : "English"}
+  </button>
+
+  {right}
           <button onClick={() => setMenuOpen(true)} className="flex items-center gap-1.5 rounded-lg px-2 py-1"
             style={{ background: c.surface, border: `1px solid ${c.line}` }}>
             <InitialsAvatar id={role === "farmer" ? ME : null} size={26} c={c} />
@@ -2677,6 +2683,17 @@ function TopNav({ c, t, lang, setLang, dark, setDark, tabs, view, go, cartCount,
               )}
             </button>
           )}
+          <button
+  onClick={() => setLang(lang === 0 ? 1 : 0)}
+  className="px-2.5 py-1.5 rounded-lg font-semibold text-sm"
+  style={{
+    background: c.surface,
+    border: `1px solid ${c.line}`,
+    color: c.ink
+  }}
+>
+  {lang === 0 ? "हिंदी" : "English"}
+</button>
           <button onClick={() => setMenuOpen(true)} className="flex items-center gap-2 rounded-lg px-2.5 py-1"
             style={{ background: c.surface, border: `1px solid ${c.line}` }}>
             <InitialsAvatar id={role === "farmer" ? ME : null} size={24} c={c} />
@@ -2738,7 +2755,7 @@ export default function KisanSetu() {
 
   const pick = r => {
     setRole(r); setGate(false); setStack(null);
-    setLang(r === "farmer" ? 1 : 0);
+    setLang(0);
     setView("home"); top();
   };
   const openProduct = id => { setPid(id); push("product"); };
