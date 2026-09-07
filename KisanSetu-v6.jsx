@@ -1094,66 +1094,734 @@ function ActionBar({ c, left, right, onClick, label, lift = 0, wide }) {
 /* ════════════════════════════════════════════════════════════
    ONBOARDING
    ════════════════════════════════════════════════════════════ */
+
 function Onboard({ c, t, lang, setLang, dark, setDark, pick, canClose, close }) {
   const opts = [
-    { id: "farmer", idRef: "f1", icon: Leaf, k: ["gate_farmer", "gate_farmer_s"] },
-    { id: "consumer", idRef: null, icon: Users, k: ["gate_buyer", "gate_buyer_s"] },
-    { id: "retailer", idRef: null, icon: Boxes, k: ["gate_shop", "gate_shop_s"] },
+    {
+      id: "farmer",
+      face: "f1",
+      icon: null,
+      k: ["gate_farmer", "gate_farmer_s"],
+      tone: c.greenSoft,
+      ink: c.green,
+    },
+    {
+      id: "consumer",
+      face: null,
+      icon: Users,
+      k: ["gate_buyer", "gate_buyer_s"],
+      tone: c.goldSoft,
+      ink: c.gold,
+    },
+    {
+      id: "retailer",
+      face: null,
+      icon: Boxes,
+      k: ["gate_shop", "gate_shop_s"],
+      tone: c.redSoft,
+      ink: c.red,
+    },
   ];
+
   return (
     <Phone c={c}>
       <StatusBar c={c} />
-      <div className="flex items-center gap-2 px-4 pt-2">
+
+      {/* Top controls */}
+      <div className="flex items-center gap-2 px-4 pt-1">
+
         {canClose && (
-          <button onClick={close} className="grid place-items-center rounded-lg"
-            style={{ width: 34, height: 34, background: c.surface, border: `1px solid ${c.line}`, color: c.ink }}>
+          <button
+            onClick={close}
+            className="grid place-items-center rounded-md"
+            style={{
+              width: 34,
+              height: 34,
+              background: c.surface,
+              border: `1px solid ${c.line}`,
+              color: c.ink,
+            }}
+          >
             <X size={15} />
           </button>
         )}
+
         <div className="ml-auto flex gap-1.5">
-          <button onClick={() => setLang(lang === 0 ? 1 : 0)} className="rounded-lg px-2.5 text-xs font-semibold"
-            style={{ height: 32, background: c.surface, border: `1px solid ${c.line}`, color: c.ink }}>
+
+          {/* Language */}
+          <button
+            onClick={() => setLang(lang === 0 ? 1 : 0)}
+            className="rounded-md px-3 text-xs font-bold"
+            style={{
+              height: 34,
+              background: c.surface,
+              border: `1px solid ${c.line}`,
+              color: c.ink,
+            }}
+          >
             {lang === 0 ? "हिंदी" : "English"}
           </button>
-          <button onClick={() => setDark(!dark)} className="grid place-items-center rounded-lg"
-            style={{ width: 32, height: 32, background: c.surface, border: `1px solid ${c.line}`, color: c.ink }}>
-            {dark ? <Sun size={14} /> : <Moon size={14} />}
+
+          {/* Dark mode */}
+          <button
+            onClick={() => setDark(!dark)}
+            className="grid place-items-center rounded-md"
+            style={{
+              width: 34,
+              height: 34,
+              background: c.surface,
+              border: `1px solid ${c.line}`,
+              color: c.ink,
+            }}
+          >
+            {dark ? <Sun size={15} /> : <Moon size={15} />}
           </button>
+
         </div>
       </div>
 
-      <div className="px-5 pb-10 pt-4">
-        <div className="flex items-center gap-2.5">
-          <Logo size={34} green={c.green} gold={c.goldBright} />
-          <div>
-            <div style={{ fontFamily: FD, fontWeight: 700, fontSize: 20, color: c.ink }}>{t("brand")}</div>
-            <div style={{ color: c.muted, fontSize: 11 }}>{lang === 0 ? "किसान सेतु" : "Kisan Setu"}</div>
-          </div>
+      {/* Main onboarding content */}
+      <div className="relative px-5 pb-10 pt-4">
+
+        {/* Decorative rangoli */}
+        <div
+          className="pointer-events-none absolute"
+          style={{
+            right: -60,
+            top: -20,
+            opacity: 0.07,
+          }}
+        >
+          <Rangoli
+            c={c}
+            size={240}
+            col={c.green}
+          />
         </div>
 
-        <h1 className="mt-5 text-2xl font-bold leading-snug" style={{ fontFamily: FD, color: c.ink }}>
+        {/* Logo */}
+        <div className="relative flex items-center gap-2.5">
+
+          <Logo
+            size={38}
+            green={c.green}
+            gold={c.goldBright}
+          />
+
+          <div>
+            <div
+              style={{
+                fontFamily: FD,
+                fontWeight: 700,
+                fontSize: 22,
+                color: c.ink,
+              }}
+            >
+              {t("brand")}
+            </div>
+
+            <div
+              style={{
+                color: c.muted,
+                fontSize: 12,
+              }}
+            >
+              {lang === 0 ? "किसान सेतु" : "Kisan Setu"}
+            </div>
+          </div>
+
+        </div>
+
+        <div className="mt-3">
+          <Toran c={c} h={36} />
+        </div>
+
+        {/* Heading */}
+        <h1
+          className="relative mt-5 text-3xl leading-tight"
+          style={{
+            fontFamily: FD,
+            fontWeight: 700,
+            color: c.ink,
+          }}
+        >
           {t("gate_h")}
         </h1>
-        <p className="mt-1.5 text-xs leading-relaxed" style={{ color: c.muted }}>{t("gate_p")}</p>
 
-        <div className="mt-5 space-y-2.5">
-          {opts.map(o => (
-            <button key={o.id} onClick={() => pick(o.id)} className="flex w-full items-center gap-3 p-3.5 text-left rounded-xl transition-all"
-              style={{ background: c.surface, border: `1px solid ${c.line}`, boxShadow: lift(c) }}>
-              <InitialsAvatar id={o.idRef} size={42} c={c} />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold" style={{ color: c.ink }}>{t(o.k[0])}</span>
-                <span className="block text-xs" style={{ color: c.muted }}>{t(o.k[1])}</span>
+        <p
+          className="relative mt-2 text-sm leading-relaxed"
+          style={{ color: c.muted }}
+        >
+          {t("gate_p")}
+        </p>
+
+        {/* Account types */}
+        <div className="relative mt-6 space-y-3">
+
+          {opts.map((o) => (
+            <button
+              key={o.id}
+              onClick={() => pick(o.id)}
+              className="flex w-full items-center gap-3 p-3 text-left"
+              style={{
+                background: c.surface,
+                borderRadius: RAD.card,
+                border: `1px solid ${c.line}`,
+                boxShadow: lift(c),
+              }}
+            >
+
+              {/* Icon / Farmer image */}
+              <span
+                className="grid shrink-0 place-items-center overflow-hidden rounded-md"
+                style={{
+                  width: 52,
+                  height: 52,
+                  background: o.tone,
+                  color: o.ink,
+                }}
+              >
+                {o.face ? (
+                  <FarmerFace
+                    id={o.face}
+                    size={52}
+                    c={c}
+                  />
+                ) : (
+                  <o.icon size={23} />
+                )}
               </span>
-              <ArrowRight size={16} style={{ color: c.muted }} />
+
+              {/* Text */}
+              <span className="min-w-0 flex-1">
+
+                <span
+                  className="block"
+                  style={{
+                    fontFamily: FD,
+                    fontWeight: 700,
+                    fontSize: 18,
+                    color: c.ink,
+                  }}
+                >
+                  {t(o.k[0])}
+                </span>
+
+                <span
+                  className="block text-xs"
+                  style={{ color: c.muted }}
+                >
+                  {t(o.k[1])}
+                </span>
+
+              </span>
+
+              <ArrowRight
+                size={19}
+                style={{ color: o.ink }}
+              />
+
             </button>
           ))}
+
         </div>
-        <p className="mt-6 text-center text-xs" style={{ color: c.muted }}>{t("demo_note")}</p>
+
+        <p
+          className="relative mt-6 text-center text-xs"
+          style={{ color: c.muted }}
+        >
+          {t("demo_note")}
+        </p>
+
       </div>
     </Phone>
   );
 }
+
+
+/* ════════════════════════════════════════════════════════════
+   AUTHENTICATION CHOICE
+   ════════════════════════════════════════════════════════════ */
+
+function AuthChoice({
+  c,
+  t,
+  lang,
+  role,
+  setLang,
+  onSignIn,
+  onSignUp,
+  back,
+}) {
+
+  const info = {
+    farmer: {
+      icon: "🌾",
+      title: lang === 0
+        ? "Farmer Account"
+        : "किसान खाता",
+
+      subtitle: lang === 0
+        ? "Sell your produce directly to buyers."
+        : "अपनी उपज सीधे खरीदारों को बेचें।",
+    },
+
+    consumer: {
+      icon: "🛍️",
+      title: lang === 0
+        ? "Consumer Account"
+        : "ग्राहक खाता",
+
+      subtitle: lang === 0
+        ? "Buy fresh produce directly from farmers."
+        : "किसानों से सीधे ताज़ी उपज खरीदें।",
+    },
+
+    retailer: {
+      icon: "🏪",
+      title: lang === 0
+        ? "Retailer Account"
+        : "रिटेलर खाता",
+
+      subtitle: lang === 0
+        ? "Buy fresh produce in bulk for your business."
+        : "अपने व्यवसाय के लिए ताज़ी उपज थोक में खरीदें।",
+    },
+  };
+
+  const current = info[role];
+
+  return (
+    <Phone c={c}>
+      <StatusBar c={c} />
+
+      {/* Top controls */}
+      <div className="flex items-center px-4 pt-1">
+
+        {/* Back */}
+        <button
+          onClick={back}
+          className="grid place-items-center rounded-md"
+          style={{
+            width: 34,
+            height: 34,
+            background: c.surface,
+            border: `1px solid ${c.line}`,
+            color: c.ink,
+          }}
+        >
+          <ArrowLeft size={16} />
+        </button>
+
+        {/* Language */}
+        <div className="ml-auto">
+          <button
+            onClick={() => setLang(lang === 0 ? 1 : 0)}
+            className="rounded-md px-3 text-xs font-bold"
+            style={{
+              height: 34,
+              background: c.surface,
+              border: `1px solid ${c.line}`,
+              color: c.ink,
+            }}
+          >
+            {lang === 0 ? "हिंदी" : "English"}
+          </button>
+        </div>
+
+      </div>
+
+      {/* Main content */}
+      <div className="px-5 pb-10 pt-8 text-center">
+
+        {/* Account icon */}
+        <div
+          className="mx-auto grid place-items-center rounded-2xl"
+          style={{
+            width: 76,
+            height: 76,
+            background: c.greenSoft,
+            fontSize: 36,
+          }}
+        >
+          {current.icon}
+        </div>
+
+        {/* Title */}
+        <h1
+          className="mt-5 text-3xl"
+          style={{
+            fontFamily: FD,
+            fontWeight: 700,
+            color: c.ink,
+          }}
+        >
+          {current.title}
+        </h1>
+
+        {/* Subtitle */}
+        <p
+          className="mt-2 text-sm leading-relaxed"
+          style={{ color: c.muted }}
+        >
+          {current.subtitle}
+        </p>
+
+        {/* Buttons */}
+        <div className="mt-8 space-y-3">
+
+          {/* Sign In */}
+          <button
+            onClick={onSignIn}
+            className="flex w-full items-center justify-between rounded-xl px-4 py-4 text-left"
+            style={{
+              background: c.green,
+              color: "#fff",
+            }}
+          >
+
+            <span>
+              <span className="block font-bold">
+                {lang === 0 ? "Sign In" : "साइन इन"}
+              </span>
+
+              <span className="mt-0.5 block text-xs opacity-80">
+                {lang === 0
+                  ? "Already have an account?"
+                  : "पहले से खाता है?"}
+              </span>
+            </span>
+
+            <ArrowRight size={19} />
+
+          </button>
+
+          {/* Create Account */}
+          <button
+            onClick={onSignUp}
+            className="flex w-full items-center justify-between rounded-xl px-4 py-4 text-left"
+            style={{
+              background: c.surface,
+              border: `1px solid ${c.line}`,
+              color: c.ink,
+            }}
+          >
+
+            <span>
+              <span className="block font-bold">
+                {lang === 0
+                  ? "Create Account"
+                  : "खाता बनाएं"}
+              </span>
+
+              <span
+                className="mt-0.5 block text-xs"
+                style={{ color: c.muted }}
+              >
+                {lang === 0
+                  ? "New to Kisan Setu?"
+                  : "किसान सेतु पर नए हैं?"}
+              </span>
+            </span>
+
+            <ArrowRight size={19} />
+
+          </button>
+
+        </div>
+
+        {/* Change account */}
+        <button
+          onClick={back}
+          className="mt-6 text-xs font-semibold underline"
+          style={{ color: c.muted }}
+        >
+          {lang === 0
+            ? "Change account type"
+            : "खाता प्रकार बदलें"}
+        </button>
+
+      </div>
+    </Phone>
+  );
+}
+function AuthForm({
+  c,
+  lang,
+  role,
+  mode,
+  setMode,
+  setLang,
+  back,
+  onSuccess,
+}) {
+  const isSignIn = mode === "signin";
+
+  const info = {
+    farmer: {
+      icon: "🌾",
+      title: lang === 0 ? "Farmer" : "किसान",
+      subtitle: lang === 0
+        ? "Access your farmer account"
+        : "अपने किसान खाते में प्रवेश करें",
+    },
+
+    consumer: {
+      icon: "🛍️",
+      title: lang === 0 ? "Consumer" : "ग्राहक",
+      subtitle: lang === 0
+        ? "Shop fresh produce directly from farms"
+        : "खेतों से सीधे ताज़ी उपज खरीदें",
+    },
+
+    retailer: {
+      icon: "🏪",
+      title: lang === 0 ? "Retailer" : "रिटेलर",
+      subtitle: lang === 0
+        ? "Manage your bulk purchases and business"
+        : "अपनी थोक खरीद और व्यवसाय संभालें",
+    },
+  };
+
+  const current = info[role];
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // Prototype login/signup
+    onSuccess(role);
+  };
+
+  return (
+    <Phone c={c}>
+      <StatusBar c={c} />
+
+      {/* Top bar */}
+      <div className="flex items-center px-4 pt-1">
+
+        <button
+          onClick={back}
+          className="grid place-items-center rounded-md"
+          style={{
+            width: 34,
+            height: 34,
+            background: c.surface,
+            border: `1px solid ${c.line}`,
+            color: c.ink,
+          }}
+        >
+          <ArrowLeft size={16} />
+        </button>
+
+        <div className="ml-auto">
+          <button
+            onClick={() => setLang(lang === 0 ? 1 : 0)}
+            className="rounded-md px-3 text-xs font-bold"
+            style={{
+              height: 34,
+              background: c.surface,
+              border: `1px solid ${c.line}`,
+              color: c.ink,
+            }}
+          >
+            {lang === 0 ? "हिंदी" : "English"}
+          </button>
+        </div>
+
+      </div>
+
+      <div className="px-5 pb-10 pt-7">
+
+        {/* Icon */}
+        <div className="text-center">
+
+          <div
+            className="mx-auto grid place-items-center rounded-2xl"
+            style={{
+              width: 70,
+              height: 70,
+              background: c.greenSoft,
+              fontSize: 32,
+            }}
+          >
+            {current.icon}
+          </div>
+
+          <h1
+            className="mt-4 text-3xl"
+            style={{
+              fontFamily: FD,
+              fontWeight: 700,
+              color: c.ink,
+            }}
+          >
+            {isSignIn
+              ? (lang === 0 ? "Welcome Back" : "वापसी पर स्वागत है")
+              : (lang === 0 ? "Create Your Account" : "अपना खाता बनाएं")}
+          </h1>
+
+          <p
+            className="mt-1 text-sm"
+            style={{ color: c.muted }}
+          >
+            {current.title} · {current.subtitle}
+          </p>
+
+        </div>
+
+        {/* Form */}
+        <form
+          onSubmit={handleSubmit}
+          className="mt-7 space-y-4"
+        >
+
+          {!isSignIn && (
+            <div>
+              <label
+                className="mb-1.5 block text-xs font-bold"
+                style={{ color: c.ink }}
+              >
+                {lang === 0 ? "Full Name" : "पूरा नाम"}
+              </label>
+
+              <input
+                required
+                type="text"
+                placeholder={
+                  lang === 0 ? "Enter your full name" : "अपना नाम दर्ज करें"
+                }
+                className="w-full rounded-xl px-4 py-3 text-sm outline-none"
+                style={{
+                  background: c.surface,
+                  border: `1px solid ${c.line}`,
+                  color: c.ink,
+                }}
+              />
+            </div>
+          )}
+
+          <div>
+            <label
+              className="mb-1.5 block text-xs font-bold"
+              style={{ color: c.ink }}
+            >
+              {lang === 0 ? "Mobile Number / Email" : "मोबाइल नंबर / ईमेल"}
+            </label>
+
+            <input
+              required
+              type="text"
+              placeholder={
+                lang === 0
+                  ? "Enter mobile number or email"
+                  : "मोबाइल नंबर या ईमेल दर्ज करें"
+              }
+              className="w-full rounded-xl px-4 py-3 text-sm outline-none"
+              style={{
+                background: c.surface,
+                border: `1px solid ${c.line}`,
+                color: c.ink,
+              }}
+            />
+          </div>
+
+          <div>
+            <label
+              className="mb-1.5 block text-xs font-bold"
+              style={{ color: c.ink }}
+            >
+              {lang === 0 ? "Password" : "पासवर्ड"}
+            </label>
+
+            <input
+              required
+              type="password"
+              placeholder={
+                lang === 0 ? "Enter your password" : "अपना पासवर्ड दर्ज करें"
+              }
+              className="w-full rounded-xl px-4 py-3 text-sm outline-none"
+              style={{
+                background: c.surface,
+                border: `1px solid ${c.line}`,
+                color: c.ink,
+              }}
+            />
+          </div>
+
+          {!isSignIn && (
+            <div>
+              <label
+                className="mb-1.5 block text-xs font-bold"
+                style={{ color: c.ink }}
+              >
+                {lang === 0 ? "Confirm Password" : "पासवर्ड की पुष्टि करें"}
+              </label>
+
+              <input
+                required
+                type="password"
+                placeholder={
+                  lang === 0
+                    ? "Re-enter your password"
+                    : "पासवर्ड फिर से दर्ज करें"
+                }
+                className="w-full rounded-xl px-4 py-3 text-sm outline-none"
+                style={{
+                  background: c.surface,
+                  border: `1px solid ${c.line}`,
+                  color: c.ink,
+                }}
+              />
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="flex w-full items-center justify-between rounded-xl px-4 py-4 font-bold"
+            style={{
+              background: c.green,
+              color: "#fff",
+            }}
+          >
+            <span>
+              {isSignIn
+                ? (lang === 0 ? "Sign In" : "साइन इन")
+                : (lang === 0 ? "Create Account" : "खाता बनाएं")}
+            </span>
+
+            <ArrowRight size={19} />
+          </button>
+
+        </form>
+
+        {/* Switch mode */}
+        <div className="mt-6 text-center text-xs">
+          <span style={{ color: c.muted }}>
+            {isSignIn
+              ? (lang === 0
+                  ? "New to Kisan Setu?"
+                  : "किसान सेतु पर नए हैं?")
+              : (lang === 0
+                  ? "Already have an account?"
+                  : "पहले से खाता है?")}
+          </span>
+
+          <button
+            onClick={() => setMode(isSignIn ? "signup" : "signin")}
+            className="ml-1 font-bold underline"
+            style={{ color: c.green }}
+          >
+            {isSignIn
+              ? (lang === 0 ? "Create Account" : "खाता बनाएं")
+              : (lang === 0 ? "Sign In" : "साइन इन")}
+          </button>
+        </div>
+
+      </div>
+    </Phone>
+  );
+}
+
 
 /* ════════════════════════════════════════════════════════════
    BUYER SCREENS
@@ -2730,6 +3398,9 @@ export default function KisanSetu() {
   const [lang, setLang] = useState(0);
   const [role, setRole] = useState(null);
   const [gate, setGate] = useState(false);
+  const [authScreen, setAuthScreen] = useState("welcome");
+  const [authRole, setAuthRole] = useState(null);
+  const [loggedIn, setLoggedIn] = useState(false);
   const [view, setView] = useState("home");
   const [stack, setStack] = useState(null);
   const [pid, setPid] = useState("p1");
@@ -2767,11 +3438,23 @@ const setCart = updater => {
   const push = s => { setStack(s); top(); };
   const pop = () => { setStack(null); top(); };
 
-  const pick = r => {
-    setRole(r); setGate(false); setStack(null);
-    setLang(0);
-    setView("home"); top();
-  };
+ const pick = r => {
+  setAuthRole(r);
+  setAuthScreen("choice");
+  setGate(false);
+};
+const startSignIn = () => {
+  setAuthScreen("signin");
+};
+
+const startSignUp = () => {
+  setAuthScreen("signup");
+};
+
+const backToAccountChoice = () => {
+  setAuthScreen("welcome");
+  setAuthRole(null);
+};
   const openProduct = id => { setPid(id); push("product"); };
   const openStore = id => { setFid(id); push("store"); };
   const openLegal = tab => { setLegalTab(tab || "privacy"); push("legal"); };
@@ -2796,13 +3479,72 @@ const setCart = updater => {
   const bump = (set, id) => set(os => os.map(o => o.id === id
     ? { ...o, step: Math.min(5, o.step + 1), loss: o.step + 1 === 4 && o.loss === 0 ? .4 : o.loss } : o));
 
-  if (!role || gate) return (
+if (!role || gate) {
+
+  // Sign In / Sign Up form
+  if (
+    authRole &&
+    (authScreen === "signin" || authScreen === "signup") &&
+    !gate
+  ) {
+    return (
+      <div style={{ fontFamily: FB }}>
+        <AuthForm
+          c={c}
+          lang={lang}
+          role={authRole}
+          mode={authScreen}
+          setMode={setAuthScreen}
+          setLang={setLang}
+          back={() => setAuthScreen("choice")}
+          onSuccess={(selectedRole) => {
+            setRole(selectedRole);
+            setLoggedIn(true);
+            setAuthScreen("welcome");
+            setAuthRole(null);
+            setView("home");
+            top();
+          }}
+        />
+      </div>
+    );
+  }
+
+  // Sign In / Create Account choice
+  if (authRole && authScreen === "choice" && !gate) {
+    return (
+      <div style={{ fontFamily: FB }}>
+        <AuthChoice
+          c={c}
+          t={t}
+          lang={lang}
+          role={authRole}
+          setLang={setLang}
+          onSignIn={startSignIn}
+          onSignUp={startSignUp}
+          back={backToAccountChoice}
+        />
+      </div>
+    );
+  }
+
+  // Choose account
+  return (
     <div style={{ fontFamily: FB }}>
-      <Onboard c={c} t={t} lang={lang} setLang={setLang} dark={dark} setDark={setDark}
-        pick={pick} canClose={!!role} close={() => setGate(false)} />
+      <Onboard
+        c={c}
+        t={t}
+        lang={lang}
+        setLang={setLang}
+        dark={dark}
+        setDark={setDark}
+        pick={pick}
+        canClose={!!role}
+        close={() => setGate(false)}
+      />
     </div>
   );
-
+}
   const farmer = role === "farmer";
   const cartCount = cart.reduce((s, x) => s + x.qty, 0);
   const tabs = farmer
